@@ -1,0 +1,184 @@
+     1	/* EduFlow Mobile App Styles */
+     2	
+     3	/* Smooth scrolling */
+     4	html {
+     5	  scroll-behavior: smooth;
+     6	}
+     7	
+     8	/* Mobile viewport fix */
+     9	@supports (height: 100dvh) {
+    10	  .min-h-screen {
+    11	    min-height: 100dvh;
+    12	  }
+    13	}
+    14	
+    15	/* Custom animations */
+    16	@keyframes float {
+    17	  0%, 100% {
+    18	    transform: translateY(0);
+    19	  }
+    20	  50% {
+    21	    transform: translateY(-10px);
+    22	  }
+    23	}
+    24	
+    25	@keyframes shimmer {
+    26	  0% {
+    27	    background-position: -200% 0;
+    28	  }
+    29	  100% {
+    30	    background-position: 200% 0;
+    31	  }
+    32	}
+    33	
+    34	/* Touch optimization */
+    35	* {
+    36	  -webkit-tap-highlight-color: transparent;
+    37	  touch-action: manipulation;
+    38	}
+    39	
+    40	/* Button press effect */
+    41	button:active {
+    42	  transform: scale(0.98);
+    43	}
+    44	
+    45	/* Card hover lift */
+    46	.card-shadow {
+    47	  transition: box-shadow 0.3s ease, transform 0.3s ease;
+    48	}
+    49	
+    50	.card-shadow:hover {
+    51	  box-shadow: 0 4px 12px rgba(26, 43, 74, 0.12), 0 2px 4px rgba(26, 43, 74, 0.08);
+    52	}
+    53	
+    54	/* Gradient animation for hero card */
+    55	.bg-gradient-shift {
+    56	  background-size: 200% 200%;
+    57	  animation: gradient-shift 8s ease infinite;
+    58	}
+    59	
+    60	@keyframes gradient-shift {
+    61	  0% {
+    62	    background-position: 0% 50%;
+    63	  }
+    64	  50% {
+    65	    background-position: 100% 50%;
+    66	  }
+    67	  100% {
+    68	    background-position: 0% 50%;
+    69	  }
+    70	}
+    71	
+    72	/* Waveform animation variations */
+    73	.animate-waveform:nth-child(odd) {
+    74	  animation-duration: 0.6s;
+    75	}
+    76	
+    77	.animate-waveform:nth-child(even) {
+    78	  animation-duration: 0.9s;
+    79	}
+    80	
+    81	/* Staggered entrance animations */
+    82	.stagger-1 { animation-delay: 0.05s; }
+    83	.stagger-2 { animation-delay: 0.1s; }
+    84	.stagger-3 { animation-delay: 0.15s; }
+    85	.stagger-4 { animation-delay: 0.2s; }
+    86	
+    87	/* Bottom tab bar shadow */
+    88	.shadow-floating {
+    89	  box-shadow: 
+    90	    0 4px 20px rgba(0, 0, 0, 0.08),
+    91	    0 2px 8px rgba(0, 0, 0, 0.04),
+    92	    0 0 1px rgba(0, 0, 0, 0.04);
+    93	}
+    94	
+    95	/* Recording pulse effect */
+    96	.recording-pulse {
+    97	  position: relative;
+    98	}
+    99	
+   100	.recording-pulse::before,
+   101	.recording-pulse::after {
+   102	  content: '';
+   103	  position: absolute;
+   104	  inset: 0;
+   105	  border-radius: 50%;
+   106	  background: inherit;
+   107	  animation: recording-ring 1.5s ease-out infinite;
+   108	}
+   109	
+   110	.recording-pulse::after {
+   111	  animation-delay: 0.75s;
+   112	}
+   113	
+   114	@keyframes recording-ring {
+   115	  0% {
+   116	    transform: scale(1);
+   117	    opacity: 0.5;
+   118	  }
+   119	  100% {
+   120	    transform: scale(1.5);
+   121	    opacity: 0;
+   122	  }
+   123	}
+   124	
+   125	/* Option selection animation */
+   126	.option-selected {
+   127	  animation: option-pop 0.3s ease-out;
+   128	}
+   129	
+   130	@keyframes option-pop {
+   131	  0% {
+   132	    transform: scale(0.98);
+   133	  }
+   134	  50% {
+   135	    transform: scale(1.02);
+   136	  }
+   137	  100% {
+   138	    transform: scale(1);
+   139	  }
+   140	}
+   141	
+   142	/* Progress bar shimmer */
+   143	.progress-shimmer {
+   144	  background: linear-gradient(
+   145	    90deg,
+   146	    transparent 0%,
+   147	    rgba(255, 255, 255, 0.3) 50%,
+   148	    transparent 100%
+   149	  );
+   150	  background-size: 200% 100%;
+   151	  animation: shimmer 2s infinite;
+   152	}
+   153	
+   154	/* Safe area for notched devices */
+   155	@supports (padding-top: env(safe-area-inset-top)) {
+   156	  .safe-top {
+   157	    padding-top: env(safe-area-inset-top);
+   158	  }
+   159	}
+   160	
+   161	@supports (padding-bottom: env(safe-area-inset-bottom)) {
+   162	  .safe-bottom {
+   163	    padding-bottom: env(safe-area-inset-bottom);
+   164	  }
+   165	}
+   166	
+   167	/* Focus styles for accessibility */
+   168	button:focus-visible,
+   169	a:focus-visible {
+   170	  outline: 2px solid #3b82f6;
+   171	  outline-offset: 2px;
+   172	}
+   173	
+   174	/* Reduced motion preference */
+   175	@media (prefers-reduced-motion: reduce) {
+   176	  *,
+   177	  *::before,
+   178	  *::after {
+   179	    animation-duration: 0.01ms !important;
+   180	    animation-iteration-count: 1 !important;
+   181	    transition-duration: 0.01ms !important;
+   182	  }
+   183	}
+   184	
